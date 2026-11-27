@@ -18,3 +18,4 @@ List of statuses:
 | Radar Scope      | Completed      | Not Started       | Ready                |  4k  |     2532     |                                                                         |
 | Sky Skipper      | On Hold        | Not Started       | Ready                |  4k  |     2732     | RAM, ROM, and Sound Test is completed, Basic Video Tests Are Done       |
 | Space Encounters | Completed      | Completed         | Ready                |  2k  |     2716     | Encoders Test only, manual is in the README                             |
+| Space Fever      | In Progress    | Not Started       | In Progress          |  1k  |     2708     | Does no tests as of yet                                                 |
