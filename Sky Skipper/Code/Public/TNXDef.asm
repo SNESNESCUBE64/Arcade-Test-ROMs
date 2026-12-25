@@ -67,6 +67,7 @@ build_date_addr equ $74E2
 ;Strings - string followed by print addr if applicable
 ;String format - # of printable characters, text color, letters[n]
 string_test_su_header:      DB $12, $06, $1D, $17, $21, $FF, $1C, $1D, $0A, $1B, $1D, $58, $1E, $19, $FF, $1D, $0E, $1C, $1D, $1C
+string_test_rt_header:      DB $12, $06, $1D, $17, $21, $FF, $1B, $1E, $17, $58, $1D, $12, $16, $0E, $FF, $1D, $0E, $1C, $1D, $1C
 string_test_header_addr equ $A067
 string_any_button:          DB $1C, $08, $19, $1B, $0E, $1C, $1C, $FF, $0A, $17, $22, $FF, $0B, $1E, $1D, $1D, $18, $17, $FF, $1D, $18, $FF, $0C, $18, $17, $1D, $12, $17, $1E, $0E
 string_any_button_addr equ $A362
@@ -74,11 +75,36 @@ string_text_test:           DB $09, $02, $1D, $0E, $21, $1D, $FF, $1D, $0E, $1C,
 string_text_test_addr equ $A06C
 string_rom:                 DB $05, $00, $1B, $18, $16, $FF, $02
 string_rom_0_print_addr equ $A131
-string_ok:                  DB $02, $00, $18, $14
-string_nok:                 DB $03, $00, $17, $18, $14
+string_ok:                  DB $02, $0E, $18, $14
+string_nok:                 DB $03, $01, $17, $18, $14
 string_rom_test:            DB $08, $00, $1B, $18, $16, $FF, $1D, $0E, $1C, $1D
 string_line:                DB $0D, $00, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66
 string_rom_header_print_addr equ $A0F1
+string_controls_test:       DB $0D, $00, $0C, $18, $17, $1D, $1B, $18, $15, $1C, $FF, $1D, $0E, $1C, $1D
+string_controls_test_print_addr equ $A0A1
+string_on:                  DB $03, $0E, $18, $17, $FF
+string_off:                 DB $03, $01, $18, $0F, $0F
+
+
+string_p1_print_addr equ $A0E1
+string_p1_labels_print_addr equ $A0E4
+string_p1_cont_stat_print_addr equ $A0EA
+string_p2_print_addr equ string_p1_print_addr + $10
+string_p2_labels_print_addr equ string_p1_labels_print_addr + $10
+string_p2_cont_stat_print_addr equ string_p1_cont_stat_print_addr + $10
+
+
+string_p1:                  DB $02, $00, $19, $01
+string_p2:                  DB $02, $00, $19, $02
+string_up:                  DB $02, $00, $1E, $19
+string_down:                DB $04, $00, $0D, $18, $20, $17
+string_right:               DB $05, $00, $1B, $12, $10, $11, $1D
+string_left:                DB $04, $00, $15, $0E, $0F, $1D
+string_fire:                DB $04, $00, $0F, $12, $1B, $0E
+string_speed:               DB $05, $00, $1C, $19, $0E, $0E, $0D
+string_start:               DB $05, $00, $1C, $1D, $0A, $1B, $1D
+string_coin:                DB $04, $00, $0C, $18, $12, $17
+string_service:             DB $07, $00, $1C, $0E, $1B, $1F, $12, $0C, $0E
 
 string_ram_test:            DB $08, $00, $1B, $0A, $16, $FF, $1D, $0E, $1C, $1D
 string_ram:                 DB $05, $00, $1B, $0A, $16, $FF, $01
@@ -93,6 +119,6 @@ channel_location_print_addr equ $A2AC
 align $0FC0
 ;                        2A     2B     2C     2D     2E     2F     2G     Pad
 rom_known_checksums: DW $FFFF, $6B43, $9658, $6587, $DC0B, $F1C2, $5E5F, $0000
-DB "TNX TEST 2A     SNESNESCUBE64   19SEP2026  V0.06"
+DB "TNX TEST 2A     SNESNESCUBE64   25DEC2026  V0.07"
 
 ds $1000 - $

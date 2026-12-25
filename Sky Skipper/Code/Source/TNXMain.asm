@@ -98,6 +98,8 @@ main_test_screen:
     ld de, string_any_button_addr
     rst $20
     call controls_wait_for_any_button
+
+    jp runtime_init
 test_loop:  
     call clear_screen
     ld hl, string_text_test
@@ -201,4 +203,5 @@ include "TNXRomTest.asm"
 include "TNXRamTest.asm"
 include "TNXScreen.asm"
 include "TNXControls.asm"
+include "TNXRuntime.asm"
 include "TNXDef.asm"
