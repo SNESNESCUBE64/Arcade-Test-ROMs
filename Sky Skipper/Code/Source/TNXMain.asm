@@ -196,7 +196,7 @@ dead_loop:
     ; ld iy, $0000
     ; ld a, $03
     ; jp delay_no_ram
-
+    rst $00
 
 include "TNXAy8910.asm"
 include "TNXRomTest.asm"
