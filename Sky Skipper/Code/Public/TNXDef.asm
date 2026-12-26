@@ -123,6 +123,6 @@ channel_location_print_addr equ $A2AC
 align $0FC0
 ;                        2A     2B     2C     2D     2E     2F     2G     Pad
 rom_known_checksums: DW $FFFF, $6B43, $9658, $6587, $DC0B, $F1C2, $5E5F, $0000
-DB "TNX TEST 2A     SNESNESCUBE64   25DEC2026  V0.07"
+DB "TNX TEST 2A     SNESNESCUBE64   25DEC2026  V0.08"
 
 ds $1000 - $
