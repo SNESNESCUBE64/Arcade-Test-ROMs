@@ -13,6 +13,12 @@ controls_wait_for_any_button:
     ret nz
     jr controls_wait_for_any_button
 
+controls_wait_for_select_release:
+    in $00
+    and $10
+    jr nz, controls_wait_for_select_release
+    ret
+
 update_controls_screen:
     ;Get the P1 Controls
     in $00

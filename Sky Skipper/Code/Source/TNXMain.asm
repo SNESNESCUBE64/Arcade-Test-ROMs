@@ -92,42 +92,14 @@ main_test_screen:
     call process_ram_results
     call rom_check_main
     call ay_channel_test
-    ; ld a, $20
-    ; call delay
-    ld hl, string_any_button
-    ld de, string_any_button_addr
-    rst $20
-    call controls_wait_for_any_button
+    ld a, $05
+    call delay
+;     ld hl, string_any_button
+;     ld de, string_any_button_addr
+;     rst $20
+    ;call controls_wait_for_any_button
 
     jp runtime_init
-test_loop:  
-    call clear_screen
-    ld hl, string_text_test
-    ld de, string_text_test_addr
-    rst $20
-    call text_test
-    ;call screen_test
-    ld a, $08
-    call delay
-    call clear_screen
-    ld a, $08
-    call delay
-    call background_test
-
-    ;bc - XY coordinates
-    ;d - sprite 1
-    ;e - sprite 2
-    ;hl - draw address
-    ld bc, $8080
-    ld de, $FEFE
-    ld hl, $8C04
-    call draw_sprite
-    ld a, $08
-    call delay
-   
-    
-    xor a
-    jp test_loop
 
 
 delay_1s:

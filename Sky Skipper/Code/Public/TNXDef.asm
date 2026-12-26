@@ -6,6 +6,7 @@ work_ram_size equ $0400
 work_ram_bank_count equ $03
 work_ram_start_addr equ $8000
 default_stack_pointer equ $8400
+number_of_menu_options equ $04
 
 video_ram_start_addr equ $A000
 video_ram_size equ $0400
@@ -46,18 +47,12 @@ in2_addr equ $7D00
 dpsw_addr equ $7D80
 
 ;Variables
-last_controls equ $6000
-menu_palette_opt equ $6001
-menu_invert_opt equ $6002
-menu_monitor_test_opt equ $6003
-menu_sound_opt equ $6004
-menu_music_opt equ $6005
-menu_selected_opt equ $6006
-sprite_last_controls equ $6007
+last_controls equ work_ram_start_addr
+menu_selected_opt equ last_controls + $01
+menu_last_opt equ menu_selected_opt + $01
+sprite_last_controls equ menu_last_opt + $01
 
 entire_background_layer_addr equ $8C03
-
-
 
 ;String Print Addresses
 tkg_header_address equ $74E1
@@ -71,8 +66,6 @@ string_test_rt_header:      DB $12, $06, $1D, $17, $21, $FF, $1B, $1E, $17, $58,
 string_test_header_addr equ $A067
 string_any_button:          DB $1C, $08, $19, $1B, $0E, $1C, $1C, $FF, $0A, $17, $22, $FF, $0B, $1E, $1D, $1D, $18, $17, $FF, $1D, $18, $FF, $0C, $18, $17, $1D, $12, $17, $1E, $0E
 string_any_button_addr equ $A362
-string_text_test:           DB $09, $02, $1D, $0E, $21, $1D, $FF, $1D, $0E, $1C, $1D
-string_text_test_addr equ $A06C
 string_rom:                 DB $05, $00, $1B, $18, $16, $FF, $02
 string_rom_0_print_addr equ $A131
 string_ok:                  DB $02, $0E, $18, $14
@@ -84,7 +77,13 @@ string_controls_test:       DB $0D, $00, $0C, $18, $17, $1D, $1B, $18, $15, $1C,
 string_controls_test_print_addr equ $A0A1
 string_on:                  DB $03, $0E, $18, $17, $FF
 string_off:                 DB $03, $01, $18, $0F, $0F
+string_select_test:         DB $0D, $00, $1C, $0E, $15, $0E, $0C, $1D, $FF, $0A, $FF, $1D, $0E, $1C, $1D
 
+string_text_test:           DB $09, $00, $1D, $0E, $21, $1D, $FF, $1D, $0E, $1C, $1D
+string_background_test:     DB $0F, $00, $0B, $0A, $0C, $14, $10, $1B, $18, $1E, $17, $0D, $FF, $1D, $0E, $1C, $1D
+string_sprite_test:         DB $0B, $00, $1C, $19, $1B, $12, $1D, $0E, $FF, $1D, $0E, $1C, $1D
+string_reset:               DB $05, $00, $1B, $0E, $1C, $0E, $1D
+string_cursor:              DB $01, $02, $A9
 
 string_p1_print_addr equ $A0E1
 string_p1_labels_print_addr equ $A0E4
@@ -92,6 +91,11 @@ string_p1_cont_stat_print_addr equ $A0EA
 string_p2_print_addr equ string_p1_print_addr + $10
 string_p2_labels_print_addr equ string_p1_labels_print_addr + $10
 string_p2_cont_stat_print_addr equ string_p1_cont_stat_print_addr + $10
+string_select_test_print_addr equ $A201
+string_text_menu_addr equ string_select_test_print_addr + $42
+
+
+string_text_test_addr equ $A06C
 
 
 string_p1:                  DB $02, $00, $19, $01
