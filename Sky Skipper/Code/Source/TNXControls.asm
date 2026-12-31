@@ -185,6 +185,9 @@ controls_test_screen:
     ld hl, string_1p_2p_start_return
     ld de, string_1p_2p_start_return_addr
     rst $20
+    ld hl, string_1p_2p_start_return2
+    ld de, string_1p_2p_start_return_addr + $26
+    rst $20
 
     call print_controls_headers
 

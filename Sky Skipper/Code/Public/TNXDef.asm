@@ -101,8 +101,9 @@ string_text_menu_addr equ string_select_test_print_addr + $42
 
 string_text_test_addr equ $A06C
 
-string_1p_2p_start_return:  DB $1D, $02, $19, $1B, $0E, $1C, $1C, $FF, $01, $19, $FF, $FF, $FF, $02, $19, $FF, $1C, $1D, $0A, $1B, $1D, $FF, $1D, $18, $FF, $1B, $0E, $1D, $1E, $1B, $17
-string_1p_2p_start_return_addr equ $A301
+string_1p_2p_start_return:  DB $15, $02, $19, $1B, $0E, $1C, $1C, $FF, $01, $19, $FF, $0A, $17, $0D, $FF, $02, $19, $FF, $1C, $1D, $0A, $1B, $1D
+string_1p_2p_start_return2: DB $09, $02, $1D, $18, $FF, $1B, $0E, $1D, $1E, $1B, $17
+string_1p_2p_start_return_addr equ $A346
 
 
 string_p1:                  DB $02, $00, $19, $01
