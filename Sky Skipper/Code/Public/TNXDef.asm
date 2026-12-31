@@ -6,7 +6,7 @@ work_ram_size equ $0400
 work_ram_bank_count equ $03
 work_ram_start_addr equ $8000
 default_stack_pointer equ $8400
-number_of_menu_options equ $05
+number_of_menu_options equ $06
 
 video_ram_start_addr equ $A000
 video_ram_size equ $0400
@@ -85,6 +85,7 @@ string_dip_sw_test_addr equ $A221
 string_text_test:           DB $09, $00, $1D, $0E, $21, $1D, $FF, $1D, $0E, $1C, $1D
 string_background_test:     DB $0F, $00, $0B, $0A, $0C, $14, $10, $1B, $18, $1E, $17, $0D, $FF, $1D, $0E, $1C, $1D
 string_sprite_test:         DB $0B, $00, $1C, $19, $1B, $12, $1D, $0E, $FF, $1D, $0E, $1C, $1D
+string_invert_screen:       DB $0D, $00, $12, $17, $1F, $0E, $1B, $1D, $FF, $1C, $0C, $1B, $0E, $0E, $17
 string_reset:               DB $05, $00, $1B, $0E, $1C, $0E, $1D
 string_cursor:              DB $01, $02, $A9
 

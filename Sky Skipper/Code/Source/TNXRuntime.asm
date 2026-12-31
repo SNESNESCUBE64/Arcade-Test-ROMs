@@ -89,6 +89,8 @@ menu_select:
     dec a
     jp z, controls_test_screen
     dec a
+    jp z, menu_select_invert_screen
+    dec a
     jp z, menu_select_reset
     ret
 
@@ -105,8 +107,11 @@ menu_print_tests:
     ld hl, string_controls_test
     ld de, string_text_menu_addr + $60
     rst $20
-    ld hl, string_reset
+    ld hl, string_invert_screen
     ld de, string_text_menu_addr + $80
+    rst $20
+    ld hl, string_reset
+    ld de, string_text_menu_addr + $A0
     rst $20
     ret
 
@@ -178,6 +183,15 @@ menu_select_sprite_test:
     ld a, $08
     call delay
     jp runtime_init
+
+menu_select_invert_screen:
+    call invert_screen
+menu_select_invert_screen_loop:
+    in $00
+    and $10
+    jp nz, menu_select_invert_screen_loop
+    ret
+
 
 menu_select_reset:
     jp dead_loop
