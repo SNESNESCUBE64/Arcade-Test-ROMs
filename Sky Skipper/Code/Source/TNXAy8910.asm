@@ -281,6 +281,7 @@ read_dip_sw2_loop:
     ld a, e
     dec a
     rlca
+    cpl
     and $0E
     ld ($8042), a
     ld hl, $8040
@@ -294,7 +295,8 @@ read_dip_sw2_loop:
     ld d, a
     dec e
     jp nz, read_dip_sw2_loop
-    ld (dipsw_2), a ;Dip switch 2 has its order reversed, fix it
+    rlca
+    ld (dipsw_2), a
 
     ret 
 
