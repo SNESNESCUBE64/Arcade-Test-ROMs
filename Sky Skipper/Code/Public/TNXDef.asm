@@ -78,6 +78,9 @@ string_controls_test_print_addr equ $A0A1
 string_on:                  DB $03, $0E, $18, $17, $FF
 string_off:                 DB $03, $01, $18, $0F, $0F
 string_select_test:         DB $0D, $00, $1C, $0E, $15, $0E, $0C, $1D, $FF, $0A, $FF, $1D, $0E, $1C, $1D
+string_dip_sw_test:         DB $0B, $00, $0D, $12, $19, $FF, $1C, $20, $FF, $1D, $0E, $1C, $1D
+string_dip_sw_value_header: DB $0D, $00, $0A, $0B, $0C, $0D, $FF, $12, $13, $14, $15, $16, $17, $18, $19
+string_dip_sw_test_addr equ $A221
 
 string_text_test:           DB $09, $00, $1D, $0E, $21, $1D, $FF, $1D, $0E, $1C, $1D
 string_background_test:     DB $0F, $00, $0B, $0A, $0C, $14, $10, $1B, $18, $1E, $17, $0D, $FF, $1D, $0E, $1C, $1D
@@ -99,6 +102,7 @@ string_text_test_addr equ $A06C
 
 string_1p_2p_start_return:  DB $1D, $02, $19, $1B, $0E, $1C, $1C, $FF, $01, $19, $FF, $FF, $FF, $02, $19, $FF, $1C, $1D, $0A, $1B, $1D, $FF, $1D, $18, $FF, $1B, $0E, $1D, $1E, $1B, $17
 string_1p_2p_start_return_addr equ $A301
+
 
 string_p1:                  DB $02, $00, $19, $01
 string_p2:                  DB $02, $00, $19, $02
@@ -125,6 +129,6 @@ channel_location_print_addr equ $A2AC
 align $0FC0
 ;                        2A     2B     2C     2D     2E     2F     2G     Pad
 rom_known_checksums: DW $FFFF, $6B43, $9658, $6587, $DC0B, $F1C2, $5E5F, $0000
-DB "TNX TEST 2A     SNESNESCUBE64   25DEC2026  V0.08"
+DB "TNX TEST 2A     SNESNESCUBE64   31DEC2026  V0.09"
 
 ds $1000 - $

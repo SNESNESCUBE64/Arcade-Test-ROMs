@@ -65,7 +65,6 @@ update_controls_screen:
 
     ret
 
-
 print_cont_stat_loop:
     ld hl, string_on
     rra
@@ -171,6 +170,17 @@ controls_test_screen:
     ld hl, string_line
     ld de, string_controls_test_print_addr + $20
     rst $20
+
+    ld hl, string_dip_sw_test
+    ld de, string_dip_sw_test_addr
+    rst $20
+    ld hl, string_line
+    ld de, string_dip_sw_test_addr + $20
+    rst $20
+    ld hl, string_dip_sw_value_header
+    ld de, string_dip_sw_test_addr + $40
+    rst $20
+    
 ;print footer
     ld hl, string_1p_2p_start_return
     ld de, string_1p_2p_start_return_addr
@@ -180,18 +190,50 @@ controls_test_screen:
 
 controls_test_screen_loop:
     call update_controls_screen
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    call read_dip_switches
+    call update_dip_switch_values
     ; check 1p+2p 
     in $02
     cp $0C
     jp nz, controls_test_screen_loop:
 
     jp runtime_init
+
+update_dip_switch_values:
+    call read_dip_switches
+
+    ;write init string
+    ld hl, $8040
+    ld (hl), $0D
+    inc hl
+    ld (hl), $00
+    inc hl
+
+    ld c, $04
+    ld a, (dipsw_1)
+    call print_dipsw_loop
+
+    ld (hl), $FF
+    inc hl
+
+    ld c, $08
+    ld a, (dipsw_2)
+    call print_dipsw_loop
+
+    ld hl, $8040
+    ld de, string_dip_sw_test_addr + $60
+    rst $20
+
+    ret
+
+
+print_dipsw_loop:
+    ld d, $01
+    rrca
+    jr c, print_dipsw_ret
+    dec d
+print_dipsw_ret:
+    ld (hl), d
+    inc hl
+    dec c
+    jr nz, print_dipsw_loop
+    ret
