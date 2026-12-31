@@ -306,3 +306,19 @@ read_port_a:
     nop
     in $03
     ret
+
+invert_screen:
+    ld bc, $03
+    ld de, $8040
+    ld hl, ay_set_port_b_default
+    ldir
+
+    ld a, (inverted_screen_status)
+    cpl
+    and $01
+    ld (inverted_screen_status), a
+    ld ($8042), a
+    ld hl, $8040
+    call ay_execute_command
+    
+    ret

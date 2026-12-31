@@ -50,6 +50,7 @@ menu_last_opt equ menu_selected_opt + $01
 sprite_last_controls equ menu_last_opt + $01
 dipsw_1 equ sprite_last_controls + $01
 dipsw_2 equ dipsw_1 + $01
+inverted_screen_status equ dipsw_2 + $01
 
 entire_background_layer_addr equ $8C03
 
