@@ -15,8 +15,8 @@ def Take_input():
     inputString = str(INPUT)
     charArray = list(inputString)
 
-    newString = newString + '$' + str(hex(len(charArray))[2:].zfill(2)) + ', '
-    newString = newString + '$' + str(hex(color_dropdown.current())[2:].zfill(2)) + ', '
+    newString = newString + '$' + str(hex(len(charArray))[2:].zfill(2)).upper() + ', '
+    newString = newString + '$' + str(hex(color_dropdown.current())[2:].zfill(2)).upper() + ', '
     for character in charArray:
         convString = Decode(character.lower())
         newString = newString + str(convString)
