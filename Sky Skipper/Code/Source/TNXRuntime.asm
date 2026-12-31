@@ -152,8 +152,8 @@ menu_select_text_test:
 
 menu_select_background_test:
     ;call screen_test
-    ld a, $08
-    call delay
+    ;ld a, $08
+    ;call delay
     call clear_screen
     ld a, $08
     call delay
