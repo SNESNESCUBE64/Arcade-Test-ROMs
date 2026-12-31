@@ -87,6 +87,8 @@ menu_select:
     dec a
     jp z, menu_select_sprite_test
     dec a
+    jp z, controls_test_screen
+    dec a
     jp z, menu_select_reset
     ret
 
@@ -100,8 +102,11 @@ menu_print_tests:
     ld hl, string_sprite_test
     ld de, string_text_menu_addr + $40
     rst $20
-    ld hl, string_reset
+    ld hl, string_controls_test
     ld de, string_text_menu_addr + $60
+    rst $20
+    ld hl, string_reset
+    ld de, string_text_menu_addr + $80
     rst $20
     ret
 

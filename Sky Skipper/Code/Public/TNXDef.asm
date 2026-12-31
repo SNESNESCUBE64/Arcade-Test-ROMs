@@ -6,7 +6,7 @@ work_ram_size equ $0400
 work_ram_bank_count equ $03
 work_ram_start_addr equ $8000
 default_stack_pointer equ $8400
-number_of_menu_options equ $04
+number_of_menu_options equ $05
 
 video_ram_start_addr equ $A000
 video_ram_size equ $0400
@@ -16,8 +16,6 @@ background_ram_start_addr equ $C000
 background_ram_size equ $1000
 sprite_ram_start_addr equ $8C04
 sprite_ram_size equ $0400
-
-
 
 rom0_checksum_addr equ $0FC7
 version_end_addr equ $0FFF
@@ -44,13 +42,14 @@ sprite_test_mask equ $80
 in0_addr equ $7C00 ;p1 controls
 in1_addr equ $7C80 ;p2 controls
 in2_addr equ $7D00
-dpsw_addr equ $7D80
 
 ;Variables
 last_controls equ work_ram_start_addr
 menu_selected_opt equ last_controls + $01
 menu_last_opt equ menu_selected_opt + $01
 sprite_last_controls equ menu_last_opt + $01
+dipsw_1 equ sprite_last_controls + $01
+dipsw_2 equ dipsw_1 + $01
 
 entire_background_layer_addr equ $8C03
 
@@ -97,6 +96,8 @@ string_text_menu_addr equ string_select_test_print_addr + $42
 
 string_text_test_addr equ $A06C
 
+string_1p_2p_start_return:  DB $1D, $02, $19, $1B, $0E, $1C, $1C, $FF, $01, $19, $FF, $FF, $FF, $02, $19, $FF, $1C, $1D, $0A, $1B, $1D, $FF, $1D, $18, $FF, $1B, $0E, $1D, $1E, $1B, $17
+string_1p_2p_start_return_addr equ $A301
 
 string_p1:                  DB $02, $00, $19, $01
 string_p2:                  DB $02, $00, $19, $02

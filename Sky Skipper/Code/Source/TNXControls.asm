@@ -160,3 +160,38 @@ load_controls_strings_loop:
     dec a
     jr nz, load_controls_strings_loop
     jp (iy)
+
+controls_test_screen:
+;Clear screen
+    call clear_screen
+;print header
+    ld hl, string_controls_test
+    ld de, string_controls_test_print_addr
+    rst $20
+    ld hl, string_line
+    ld de, string_controls_test_print_addr + $20
+    rst $20
+;print footer
+    ld hl, string_1p_2p_start_return
+    ld de, string_1p_2p_start_return_addr
+    rst $20
+
+    call print_controls_headers
+
+controls_test_screen_loop:
+    call update_controls_screen
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    call read_dip_switches
+    ; check 1p+2p 
+    in $02
+    cp $0C
+    jp nz, controls_test_screen_loop:
+
+    jp runtime_init

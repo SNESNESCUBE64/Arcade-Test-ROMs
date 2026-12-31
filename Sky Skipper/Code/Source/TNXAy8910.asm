@@ -5,7 +5,7 @@ ay_init_command:           DB $0A, $07, $BF, $08, $00, $09, $00, $0A, $0F, $0C, 
 ay_low_tone_command:       DB $1A, $00, $FF, $01, $01, $02, $FF, $03, $01, $04, $FF, $05, $01, $06, $00, $07, $B8, $08, $0F, $09, $0F, $0A, $0F, $0B, $0F, $0C, $0F
 ay_high_tone_command:      DB $1A, $00, $DE, $01, $00, $02, $DE, $03, $00, $04, $DE, $05, $00, $06, $00, $07, $B8, $08, $0F, $09, $0F, $0A, $0F, $0B, $0F, $0C, $0F
 ay_turn_off_sound_command: DB $1A, $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $00, $07, $BF, $08, $0F, $09, $0F, $0A, $00, $0B, $00, $0C, $00
-
+ay_set_port_b_default:     DB $02, $0F, $0E
 
 ay_init:
     ld hl, ay_init_command
@@ -258,3 +258,49 @@ delay_no_ram_loop2:
     jr nz, delay_no_ram_loop2
 
     jp (iy)
+
+read_dip_switches:
+    call read_port_a
+    cpl
+    ;Only grab dipsw1 values
+    and $0F
+    ld (dipsw_1), a
+
+    ;construct dipsw 1, sets to dipsw_2 bit 7
+    ld bc, $03
+    ld de, $8040
+    ld hl, ay_set_port_b_default
+    ldir
+    ld hl, $8040
+    call ay_execute_command
+    ;d is the result, e is the counter
+    ld de, $0008
+
+read_dip_sw2_loop:
+    ;set read bit
+    ld a, e
+    dec a
+    rlca
+    and $0E
+    ld ($8042), a
+    ld hl, $8040
+    call ay_execute_command
+    ;read switches
+    call read_port_a
+    cpl
+    and $80
+    or a, d
+    rrca
+    ld d, a
+    dec e
+    jp nz, read_dip_sw2_loop
+    ld (dipsw_2), a ;Dip switch 2 has its order reversed, fix it
+
+    ret 
+
+read_port_a:
+    ld a, $0E
+    out ($00), a
+    nop
+    in $03
+    ret
