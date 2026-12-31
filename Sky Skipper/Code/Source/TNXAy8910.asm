@@ -307,6 +307,7 @@ read_port_a:
     in $03
     ret
 
+;screen inversion is handled by the 8910. Write to port b bit 0 to do the inversion toggle
 invert_screen:
     ld bc, $03
     ld de, $8040
@@ -320,5 +321,5 @@ invert_screen:
     ld ($8042), a
     ld hl, $8040
     call ay_execute_command
-    
+
     ret
